@@ -10,21 +10,15 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // `/_next/image` dilewati proxy.ts (matcher `_next`), jadi endpoint ini
+    // publik tanpa login: daftar host inilah satu-satunya pembatas apa yang
+    // boleh diambil & diproses server. Jangan kembalikan `hostname: "**"`.
+    // Isinya hanya gambar carousel halaman login (`AuthCarousel`); avatar
+    // memakai `unoptimized` sehingga tidak lewat optimizer.
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "unsplash.com",
-      },
-      {
-        protocol: "http",
-        hostname: "localhost",
-        port: "3000", // Your API port
-        pathname: "/api/images/**", // Path to your images served via the API
-      },
-      {
-        protocol: "https",
-        hostname: "**",
-      },
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "plus.unsplash.com" },
+      { protocol: "https", hostname: "encrypted-tbn0.gstatic.com" },
     ],
   },
 };
